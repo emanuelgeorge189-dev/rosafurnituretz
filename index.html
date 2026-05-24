@@ -135,7 +135,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="productsGrid">
                 <!-- Chair Products -->
-                <div class="product-card chairs bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <div class="product-card chairs bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl" data-product-id="chair1">
                     <div class="relative group">
                         <div class="w-full h-64 bg-gradient-to-br from-red-800 to-red-900 flex items-center justify-center overflow-hidden">
                             <div class="image-gallery relative w-full h-full">
@@ -180,7 +180,7 @@
                 </div>
 
                 <!-- Bed Products -->
-                <div class="product-card beds bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <div class="product-card beds bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl" data-product-id="bed1">
                     <div class="relative group">
                         <div class="w-full h-64 bg-gradient-to-br from-red-800 to-red-900 flex items-center justify-center overflow-hidden">
                             <div class="image-gallery relative w-full h-full">
@@ -228,7 +228,7 @@
                 </div>
 
                 <!-- Table Products -->
-                <div class="product-card tables bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <div class="product-card tables bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl" data-product-id="table1">
                     <div class="relative group">
                         <div class="w-full h-64 bg-gradient-to-br from-red-800 to-red-900 flex items-center justify-center overflow-hidden">
                             <div class="image-gallery relative w-full h-full">
@@ -270,7 +270,7 @@
                 </div>
 
                 <!-- Kitchen cabinet -->
-                <div class="product-card sofas bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <div class="product-card sofas bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl" data-product-id="sofa1">
                     <div class="relative group">
                         <div class="w-full h-64 bg-gradient-to-br from-red-800 to-red-900 flex items-center justify-center overflow-hidden">
                             <div class="image-gallery relative w-full h-full">
@@ -315,7 +315,7 @@
                 </div>
 
                 <!-- Kabati la Nguo -->
-                <div class="product-card chairs bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <div class="product-card chairs bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl" data-product-id="chair2">
                     <div class="relative group">
                         <div class="w-full h-64 bg-gradient-to-br from-red-800 to-red-900 flex items-center justify-center overflow-hidden">
                             <div class="image-gallery relative w-full h-full">
@@ -353,7 +353,7 @@
                 </div>
 
                 <!-- More Table Products -->
-                <div class="product-card tables bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                <div class="product-card tables bg-black border-2 border-red-600 rounded-lg overflow-hidden hover:border-gold transition-all duration-300 hover:scale-105 hover:shadow-2xl" data-product-id="table2">
                     <div class="relative group">
                         <div class="w-full h-64 bg-gradient-to-br from-red-800 to-red-900 flex items-center justify-center overflow-hidden">
                             <div class="image-gallery relative w-full h-full">
@@ -931,11 +931,55 @@
         }
 
         // WhatsApp Functions
+        const whatsappConfig = {
+            phoneNumber: '255615854464', // Tanzania format
+            groupMessage: 'Hujambo! Nataka kujiunga na Rosa Furniture TZ group',
+            productMessageTemplate: 'Habari Rosa Furniture TZ, nina interest kwenye bidhaa: {name} (TSh {price}). Tafadhali nisaidie kwa maelezo zaidi.'
+        };
+
+        const productWhatsAppData = {
+            chair1: { name: 'Viti vya Ofisi', price: '150,000' },
+            bed1: { name: 'Kitanda cha Kifalme', price: '400,000' },
+            table1: { name: 'Meza za Chakula', price: '200,000' },
+            sofa1: { name: 'Sofa za Kisasa', price: '800,000' },
+            chair2: { name: 'Viti vya Sherehe', price: '25,000' },
+            table2: { name: 'Meza za Ofisi', price: '350,000' }
+        };
+
         function joinWhatsApp() {
-            const phoneNumber = '255615854464'; // Tanzania format
-            const message = 'Hujambo! Nataka kujiunga na Rosa Furniture TZ group';
-            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            const whatsappUrl = `https://wa.me/${whatsappConfig.phoneNumber}?text=${encodeURIComponent(whatsappConfig.groupMessage)}`;
             window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function contactWhatsApp(productId) {
+            const product = productWhatsAppData[productId];
+            if (!product) {
+                showNotification('Kosa!', 'Bidhaa haipatikani kwa WhatsApp', 'error');
+                return;
+            }
+            const message = whatsappConfig.productMessageTemplate
+                .replace('{name}', product.name)
+                .replace('{price}', product.price);
+            const whatsappUrl = `https://wa.me/${whatsappConfig.phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function addWhatsAppButtons() {
+            document.querySelectorAll('.product-card[data-product-id]').forEach(card => {
+                const productId = card.dataset.productId;
+                if (!productId) return;
+
+                const buttonRow = card.querySelector('div.p-6 > .flex.space-x-2');
+                if (!buttonRow || buttonRow.querySelector('.whatsapp-button')) return;
+
+                const waButton = document.createElement('button');
+                waButton.type = 'button';
+                waButton.className = 'whatsapp-button bg-green-600 hover:bg-green-700 text-white py-2 px-3 rounded-md font-semibold transition-colors';
+                waButton.textContent = '📲 WhatsApp';
+                waButton.addEventListener('click', () => contactWhatsApp(productId));
+
+                buttonRow.appendChild(waButton);
+            });
         }
 
         function editWhatsAppNumber() {
@@ -1520,6 +1564,8 @@
             document.getElementById('simpleImageUpload').addEventListener('change', function(e) {
                 handleSimpleImageUpload(e.target.files);
             });
+
+            addWhatsAppButtons();
             
             // Add drag and drop functionality to upload area
             const uploadArea = document.querySelector('.border-dashed');
